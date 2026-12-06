@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "subtitle": "Improved Label Maker for two-player local split-screen.",
+  "description": "Name it. Find it. Organize supplies on your island or raft with custom names, ready-made categories and content-based naming suggestions. Both local players can label objects independently, without changing the original storage mechanics.",
+  "features": [
+    "Improved Label Maker with physical keyboard input and a controller-friendly on-screen keyboard.",
+    "English, Russian and German editor languages and keyboard layouts. Each player can choose their own keyboard layout.",
+    "Ready-made categories, subcategories and reusable label templates for supported wooden crates.",
+    "Auto suggests names based on supported crate contents. Every name requires player confirmation; crates are never renamed in the background.",
+    "Independent editors for both local players. Both can label different objects simultaneously, or one can keep playing while the other edits.",
+    "Native object names are saved by the game. Container capacity, stack sizes and stored items are unchanged.",
+    "Optional in-game on/off switch through Stranded Deep Mod Settings."
+  ],
+  "screenshotCaptions": {},
+  "faq": [
+    {
+      "question": "Does Better Labels work in single-player?",
+      "answer": "The enhanced editor is available only in two-player local split-screen. Single-player retains the original Label Maker. Online multiplayer has not been tested."
+    },
+    {
+      "question": "What do I need to install?",
+      "answer": "BepInEx 5 for Windows x64 is required. Better Labels works independently of other mods. Stranded Deep Mod Settings is optional: https://www.nexusmods.com/strandeddeep/mods/293"
+    },
+    {
+      "question": "How do I label an object?",
+      "answer": "Equip the original Label Maker, aim at a supported object and use the normal rename action. Enter a name, choose a category or select an Auto suggestion and confirm."
+    },
+    {
+      "question": "Does Auto work with every object?",
+      "answer": "No. Auto and category-based organization are limited to supported native wooden crates. Other supported renameable objects can be named manually."
+    },
+    {
+      "question": "Can both players use the physical keyboard?",
+      "answer": "The shared physical keyboard serves one editor at a time. Both players can use their own controllers and on-screen keyboards."
+    },
+    {
+      "question": "Will my labels survive uninstalling?",
+      "answer": "Native names saved by the game remain. Preserving extra category and template associations across sessions requires a unique WorldKey for your world. See https://github.com/bamex-mods/stranded-deep-better-labels/blob/main/docs/ADVANCED_CONFIGURATION.md"
+    },
+    {
+      "question": "Where can I find more information?",
+      "answer": "The Nexus page has installation instructions and gameplay details: https://www.nexusmods.com/strandeddeep/mods/332"
+    }
+  ],
+  "changelog": []
+}

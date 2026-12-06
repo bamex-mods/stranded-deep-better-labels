@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "better-labels",
+  "defaultLocale": "en",
+  "locales": {
+    "en": "en.json",
+    "ru": "ru.json"
+  },
+  "media": {
+    "icon": "media/icon.png",
+    "cover": "media/cover.jpg",
+    "screenshots": []
+  },
+  "tags": [
+    "ui",
+    "storage",
+    "split_screen",
+    "gamepad",
+    "quality_of_life",
+    "localization"
+  ],
+  "highlights": [
+    "ui",
+    "storage",
+    "split_screen",
+    "localization"
+  ]
+}
