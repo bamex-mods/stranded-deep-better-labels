@@ -1,3 +1,5 @@
+![Better Labels](media/better-labels-banner.jpg)
+
 # Stranded Deep Better Labels
 
 A standalone Label Maker overhaul designed for two-player local split-screen on Windows PC. Organize a shared island or raft base without changing how storage works.
