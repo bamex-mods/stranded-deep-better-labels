@@ -1,0 +1,10 @@
+build/
+bin/
+obj/
+dist/out/
+*.dll
+*.exe
+*.pdb
+*.log
+.vs/
+__pycache__/

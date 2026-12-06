@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "better-labels",
+  "name": "Stranded Deep Better Labels",
+  "version": "1.0.1",
+  "artifactBaseName": "StrandedDeepBetterLabels",
+  "type": "mod",
+  "category": "interface",
+  "description": "Independent local split-screen Label Maker editors with manual labels, categories and Auto suggestions.",
+  "packagePaths": [
+    "BepInEx/plugins/StrandedDeepBetterLabels"
+  ],
+  "ownedPaths": [
+    "BepInEx/plugins/StrandedDeepBetterLabels"
+  ],
+  "install": {
+    "restartRequired": true
+  },
+  "dependencies": [
+    {
+      "id": "bepinex",
+      "required": true
+    }
+  ],
+  "optionalDependencies": [
+    {
+      "id": "mod-settings",
+      "minimumVersion": "0.2.0"
+    }
+  ],
+  "conflicts": [
+    "better-storage",
+    "better-storage-preview"
+  ],
+  "persistence": {
+    "usesBepInExConfig": true,
+    "usesGameSave": true,
+    "usesSidecarData": true,
+    "backupBeforeUpdate": true
+  },
+  "publishing": {
+    "repository": "stranded-deep-better-labels",
+    "tag": "v1.0.1",
+    "releaseChannel": "stable"
+  },
+  "bepInExGuid": "com.bamex.strandeddeep.betterlabels"
+}
