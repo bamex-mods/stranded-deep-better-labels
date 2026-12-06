@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "better-labels",
   "name": "Stranded Deep Better Labels",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "artifactBaseName": "StrandedDeepBetterLabels",
   "type": "mod",
   "category": "interface",
-  "description": "Independent local split-screen Label Maker editors with manual labels, categories and Auto suggestions.",
+  "description": "Improved Label Maker with independent local split-screen editors, categories, smart crate naming and EN/RU/DE keyboards.",
   "packagePaths": [
     "BepInEx/plugins/StrandedDeepBetterLabels"
   ],
@@ -40,7 +40,7 @@
   },
   "publishing": {
     "repository": "stranded-deep-better-labels",
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "releaseChannel": "stable"
   },
   "bepInExGuid": "com.bamex.strandeddeep.betterlabels"

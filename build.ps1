@@ -17,6 +17,11 @@ $test=Join-Path $out 'InputCaptureTests.exe'
 if($LASTEXITCODE -ne 0){throw 'Input test compilation failed'}
 & $test
 if($LASTEXITCODE -ne 0){throw 'Input tests failed'}
+$languageTest=Join-Path $out 'LanguagePolicyTests.exe'
+& $csc /nologo /target:exe /langversion:5 /optimize+ /codepage:65001 ("/out:$languageTest") (Join-Path $PSScriptRoot 'Source\LanguagePolicy.cs') (Join-Path $PSScriptRoot 'Tests\LanguagePolicyTests.cs')
+if($LASTEXITCODE -ne 0){throw 'Language test compilation failed'}
+& $languageTest
+if($LASTEXITCODE -ne 0){throw 'Language tests failed'}
 $argsList=@('/nologo','/target:library','/langversion:5','/optimize+','/debug-','/codepage:65001',("/out:$dll"))
 $argsList+=@($refs | ForEach-Object {'/reference:'+$_})
 $argsList+=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Source') -Filter '*.cs' -File | Sort-Object Name | ForEach-Object FullName)

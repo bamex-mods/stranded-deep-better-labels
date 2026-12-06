@@ -32,20 +32,27 @@ namespace Bamex.StrandedDeep.BetterLabels
         private const string SettingsModId = "com.bamex.strandeddeep.betterlabels";
         private float _nextSettingsRegistration;
         private bool _settingsRegistered;
+        private int _settingsLanguage = -1;
         private void UpdateLabelSettings()
         {
-            if (_settingsRegistered || Time.realtimeSinceStartup < _nextSettingsRegistration) return;
+            if (Time.realtimeSinceStartup < _nextSettingsRegistration) return;
             _nextSettingsRegistration = Time.realtimeSinceStartup + 5f;
-            if (!ModSettingsClient.IsAvailable() || !ModSettingsClient.RegisterMod(SettingsModId, "BETTER LABELS", 340)) return;
+            int lang = UiLanguage();
+            if (_settingsRegistered && _settingsLanguage == lang) return;
+            if (!ModSettingsClient.IsAvailable()) return;
+            if (!_settingsRegistered && !ModSettingsClient.RegisterMod(SettingsModId, "BETTER LABELS", 340)) return;
             _settingsRegistered = ModSettingsClient.AddToggle(SettingsModId, "master_enabled",
-                "Better Labels (после перезапуска)", 80, "Вкл", "Выкл",
+                LanguagePolicy.Translate(lang, "Better Labels (после перезапуска)", "Better Labels (after restart)", "Better Labels (nach Neustart)"), 80,
+                LanguagePolicy.Translate(lang, "Вкл", "On", "An"), LanguagePolicy.Translate(lang, "Выкл", "Off", "Aus"),
                 delegate { return _modEnabledConfig.Value; }, delegate(bool enabled) { _modEnabledConfig.Value = enabled; });
-            if (!_settingsRegistered) ModSettingsClient.RemoveMod(SettingsModId);
+            if (_settingsRegistered) _settingsLanguage = lang;
+            else { _settingsLanguage = -1; ModSettingsClient.RemoveMod(SettingsModId); }
         }
         private void RemoveLabelSettings()
         {
             if (_settingsRegistered) ModSettingsClient.RemoveMod(SettingsModId);
             _settingsRegistered = false;
+            _settingsLanguage = -1;
         }
         private bool StoredKeyboardExpanded(int p) { return (p == 0 ? _expanded0.Value : _expanded1.Value); }
         private int StoredLanguage(int p)
@@ -63,24 +70,19 @@ namespace Bamex.StrandedDeep.BetterLabels
         {
             try
             {
-                object handler = Beam.Language.Localization.GetLanguageHandler();
-                if (handler != null)
-                {
-                    System.Reflection.MethodInfo get = handler.GetType().GetMethod("GetCurrentLanguage");
-                    if (get != null)
-                    {
-                        string v = Convert.ToString(get.Invoke(handler, null));
-                        if (v.IndexOf("German", StringComparison.OrdinalIgnoreCase) >= 0) return 2;
-                        if (v.IndexOf("Russian", StringComparison.OrdinalIgnoreCase) >= 0) return 1;
-                    }
-                }
+                // The native menu and SceneLocalization both read this path.
+                // GetCurrentLanguage() is stale after an explicit language choice.
+                var settings = global::Options.GeneralSettings;
+                if (settings == null) return 0;
+                string path = settings.LangPath;
+                string system = String.IsNullOrWhiteSpace(path) ? Application.systemLanguage.ToString() : null;
+                return LanguagePolicy.Resolve(path, system);
             }
-            catch { }
-            return 0;
+            catch { return 0; }
         }
         private string T(string ru, string en, string de)
         {
-            int lang = UiLanguage(); return lang == 1 ? ru : lang == 2 ? de : en;
+            return LanguagePolicy.Translate(UiLanguage(), ru, en, de);
         }
         private void InitUiStyle()
         {

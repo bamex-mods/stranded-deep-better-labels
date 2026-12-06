@@ -7,4 +7,4 @@ $game = Read-Host 'Full path to Stranded Deep game directory'
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -GameRoot $game
 ```
 
-This portable source build is not the historical acceptance harness and has not itself been run on Windows. The published binary is the separately verified production DLL. New builds need their own compatibility and runtime checks. `Tests/InputCaptureTests.cs` exercises independent capture, release and exception handling.
+The script runs the input-capture and language-policy unit tests before compilation. New builds need their own compatibility and runtime checks. The release download is the verified install package; building from source is optional.

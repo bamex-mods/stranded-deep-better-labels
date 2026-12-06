@@ -1,4 +1,4 @@
-// Better Labels 1.0.1: Core5 R2 label logic, per-player input capture fix.
+// Better Labels 1.0.2: native language selection fix; input capture unchanged.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -12,7 +12,7 @@ using Beam.Crafting;
 
 namespace Bamex.StrandedDeep.BetterLabels
 {
-    [BepInPlugin("com.bamex.strandeddeep.betterlabels", "Better Labels", "1.0.1")]
+    [BepInPlugin("com.bamex.strandeddeep.betterlabels", "Better Labels", "1.0.2")]
     [BepInDependency("com.bamex.strandeddeep.modsettings", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class BetterLabelsPlugin : BaseUnityPlugin
     {
